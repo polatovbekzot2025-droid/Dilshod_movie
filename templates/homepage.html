@@ -1,0 +1,70 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  
+  <header class="text-gray-400 bg-gray-900 body-font">
+    <div class="container mx-auto flex flex-wrap p-5 flex-col md:flex-row items-center">
+      <nav class="md:ml-auto flex flex-wrap items-center text-base justify-center">
+        <a href="actors" mr-5 hover:text-white">Актёрый</a>
+      </nav>
+   <div class="user-info">
+        {% if user.is_authenticated %}
+            <div class="user-avatar">{{ user.username }}</div>
+            <div class="user-name">Добро пожаловать, <strong>{{ user.username }}</strong></div>
+            <form method="POST" action="{% url 'logout' %}" style="margin:0;">
+                {% csrf_token %}
+                <button type="submit">Выйти</button>
+            </form>
+          
+            {% else %}
+            <a href="{% url 'login' %}">Войти</a>
+
+
+
+            <a href="{% url 'reg' %}">Регистрация</a>
+        {% endif %}
+    </div>
+    </div>
+
+</head>
+
+
+<body>
+  <section class="text-gray-400 bg-gray-900 body-font">
+    <div class="container px-5 py-24 mx-auto">
+
+      <div class="flex flex-wrap -m-4">
+        {% for film in films %}
+        <div class="lg:w-1/4 md:w-1/2 p-4 w-full">
+          <a class="block relative h-90 rounded overflow-hidden">
+  <img 
+    class="object-cover object-center w-full h-full"
+    src="{{ film.poster.url }}">
+</a>
+
+          <div class="mt-4">
+            <h3 class="text-gray-500 text-xs tracking-widest title-font mb-1"></h3>
+            <h2 class="text-white title-font text-lg font-medium"></h2>
+              <div class="film-content">
+                <div class="film-title">{{ film.title }}</div>
+                <div class="film-meta">{{ film.year }} • {{ film.time }} мин</div>
+                <div class="film-description">{{ film.description|truncatechars:90 }}</div>
+                <a href="{% url 'detail' film.id %}" class="film-btn">Посмотреть детали</a>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+    </div>
+  </section>
+</body>
+
+</html>

@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вход</title>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/main.css' %}">
+<style>
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #020617;
+    color: #e5e7eb;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.auth-container {
+    background: rgba(2,6,23,0.85);
+    padding: 40px;
+    width: 400px;
+    border-radius: 18px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    backdrop-filter: blur(12px);
+}
+
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.8rem;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: .9rem;
+    color: #9ca3af;
+}
+
+.form-group input {
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: #0f172a;
+    color: white;
+    outline: none;
+    transition: .2s;
+}
+
+.form-group input:focus {
+    background: #1e293b;
+    box-shadow: 0 0 0 2px #3b82f6;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 13px;
+    background: #3b82f6;
+    color: white;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: .3s;
+}
+
+.btn-submit:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+.auth-link {
+    text-align: center;
+    margin-top: 20px;
+    color: #9ca3af;
+}
+
+.auth-link a {
+    color: #3b82f6;
+    text-decoration: none;
+}
+
+.error-message, .messages {
+    background: #b91c1c;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+
+<div class="auth-container">
+    <h2>Вход</h2>
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                {{ message }}<br>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label>Имя пользователя</label>
+            {{ form.username }}
+        </div>
+
+        <div class="form-group">
+            <label>Пароль</label>
+            {{ form.password }}
+        </div>
+
+        <button type="submit" class="btn-submit">Войти</button>
+    </form>
+
+    <div class="auth-link">
+        <p>Нет аккаунта? <a href="{% url 'reg' %}">Зарегистрироваться</a></p>
+        <p><a href="{% url 'homepage' %}">На главную</a></p>
+    </div>
+</div>
+
+</body>
+</html>
